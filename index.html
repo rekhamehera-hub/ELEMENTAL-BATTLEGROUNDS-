@@ -4,493 +4,731 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Elemental Battlegrounds V3</title>
+<title>Elemental Battlegrounds</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080817;color:white;font-family:Arial,sans-serif;overflow:hidden}
-button{border:1px solid #ffffff30;border-radius:13px;padding:12px;color:white;background:linear-gradient(135deg,#904cff,#4820a2);font-weight:bold;cursor:pointer}
-button:active{transform:scale(.95)}
-button:disabled{opacity:.35}
-.screen{position:absolute;inset:0;display:none;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 0%,#383078,#11102b 55%,#080817)}
-.screen.active{display:flex;align-items:center;flex-direction:column}
-.logo{font-size:clamp(28px,6vw,48px);font-weight:1000;text-align:center;color:#d9c0ff;text-shadow:0 0 20px #a05cff;margin:14px 0 5px}
-.subtitle{font-size:11px;letter-spacing:3px;color:#b7a9d9;text-align:center;margin-bottom:15px}
-.panel{width:min(100%,550px);background:#ffffff0c;border:1px solid #ffffff25;border-radius:17px;padding:15px;margin:7px 0;backdrop-filter:blur(12px)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
-.card{background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid #ffffff25;border-radius:14px;padding:12px;text-align:center}
-.card.selected{border:2px solid #c49aff;background:#8746ff35}
-.card strong{display:block;margin:7px 0}
-.emoji{font-size:30px}
-.muted{color:#aaa;font-size:12px}
-.money{color:#ffda72}
-.big{width:min(100%,450px);padding:15px;margin:5px 0;font-size:16px}
-.primary{background:linear-gradient(110deg,#b45aff,#6330d8,#a23cff);box-shadow:0 0 20px #8d43ff70}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:min(100%,550px);margin:9px 0}
-.tabs button{flex:1;min-width:75px;font-size:11px;padding:11px 5px;background:#ffffff13}
-.hero-show{width:min(100%,550px);height:185px;border-radius:20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#9d4aff66,transparent 55%),linear-gradient(120deg,#161a47,#30185c,#111a3a);border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center}
-.hero-show:before,.hero-show:after{content:"";position:absolute;border:1px solid #c7a2ff30;border-radius:50%;width:180px;height:180px;animation:spin 12s linear infinite}
-.hero-show:after{width:145px;height:145px;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-person{z-index:2;font-size:90px;filter:drop-shadow(0 0 22px #ba70ff);animation:float 2s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) scale(1.04)}}
-.glow{position:absolute;bottom:-45px;width:170px;height:75px;background:#a05aff;filter:blur(35px)}
-.stat{display:flex;justify-content:space-between;font-size:12px;margin:8px 0}
-.bar{height:8px;background:#ffffff25;border-radius:10px;overflow:hidden;margin:5px 0}
-.fill{height:100%;background:#46e99c;width:100%}
-#game{position:absolute;inset:0;display:none;background:#10152c}
-canvas{width:100%;height:100%;display:block;touch-action:none}
-#hud{position:absolute;top:7px;left:9px;right:9px;pointer-events:none}
-.hudrow{display:flex;justify-content:space-between;gap:6px}
-.hudbox{background:#090b20dc;border:1px solid #ffffff30;border-radius:9px;padding:7px;font-size:11px;min-width:85px}
-.red{background:#ff496a}
-#bossHud{display:none;margin-top:5px}
-#controls{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 15px;pointer-events:none}
-#stick{width:105px;height:105px;border:2px solid #ffffff60;border-radius:50%;background:#ffffff16;position:relative;pointer-events:auto;touch-action:none}
-#knob{width:43px;height:43px;position:absolute;left:29px;top:29px;border-radius:50%;background:#b98aff;box-shadow:0 0 15px #a15bff}
-.attacks{display:grid;grid-template-columns:repeat(2,65px);gap:8px;pointer-events:auto}
-.attacks button{height:58px;padding:3px;border-radius:50%;font-size:11px;background:linear-gradient(140deg,#9c52ff,#392078)}
-#message{position:absolute;top:42%;width:100%;text-align:center;font-size:30px;font-weight:1000;text-shadow:0 0 15px black;pointer-events:none}
-#pause{position:absolute;right:10px;top:125px}
-#portrait{display:none;position:absolute;inset:0;background:#090817ed;z-index:10;align-items:center;justify-content:center;text-align:center;padding:30px}
-@media(orientation:landscape){
-.screen{padding:9px}
-.logo{margin:5px}
-.subtitle{margin-bottom:7px}
-.hero-show{height:115px}
-.hero-person{font-size:65px}
-#controls{bottom:7px;padding:0 17px}
-#stick{width:90px;height:90px}
-#knob{left:23px;top:23px}
-.attacks{grid-template-columns:repeat(2,60px)}
-.attacks button{height:51px}
-#hud{top:5px}
-}
-@media(orientation:portrait){
-#portrait{display:flex}
+body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif;overflow:hidden}
+button,select{font:inherit}
+button{background:#192638;color:white;border:1px solid #536984;border-radius:11px;padding:11px;cursor:pointer}
+button:active{transform:scale(.96)}
+#world{position:fixed;inset:0;display:none}
+canvas{display:block}
+#rotate{display:none;position:fixed;z-index:99;inset:0;background:#080b12;align-items:center;justify-content:center;text-align:center;padding:25px}
+@media(orientation:portrait) and (max-width:800px){#rotate{display:flex}}
+#home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#26364b,#080b12 75%);overflow:auto}
+.panel{width:min(650px,94vw);max-height:94vh;overflow:auto;padding:23px;border:1px solid #526078;border-radius:22px;background:#0c111dee;text-align:center;box-shadow:0 15px 80px #000}
+h1{font-size:clamp(28px,6vw,50px);letter-spacing:3px;margin:9px}
+h1 span{color:#a9d6ff}
+.sub{color:#a7b6c9;letter-spacing:3px;font-size:11px}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.menuGrid button{padding:15px;background:#172233}
+.primary{background:linear-gradient(120deg,#376aa3,#192d49)!important;border-color:#8dc3ff!important}
+#hud{position:absolute;inset:0;pointer-events:none}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:start}
+.status{background:#080d17df;border:1px solid #50617a;border-radius:12px;padding:9px 12px;font-size:12px;min-width:120px}
+.bar{height:8px;background:#354052;border-radius:8px;overflow:hidden;margin:5px 0}
+.fill{height:100%;width:100%;background:#54d995;transition:width .2s}
+#xpbar{background:#7bb6ff}
+#bossUI{display:none;position:absolute;top:90px;left:20%;width:60%;text-align:center;font-size:12px}
+#bossFill{background:#ed5475}
+#topBtns{position:absolute;right:10px;top:80px;display:flex;gap:5px;pointer-events:auto}
+#topBtns button{font-size:11px;padding:8px}
+#controls{position:absolute;left:12px;right:12px;bottom:13px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#joy{width:110px;height:110px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff60;position:relative;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:42px;height:42px;left:32px;top:32px;border-radius:50%;background:#d8e9ffb0}
+#actions{display:grid;grid-template-columns:repeat(2,65px);gap:7px;pointer-events:auto}
+#actions button{height:56px;padding:4px;font-size:11px;background:#101d30ef;border-color:#8ca9d0}
+#actions .ult{background:#513a7a;border-color:#c3a3ff}
+#toast{position:absolute;top:36%;width:100%;text-align:center;font-size:24px;font-weight:bold;text-shadow:0 3px 12px black;pointer-events:none}
+#overlay{position:fixed;z-index:20;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:12px}
+.inner{width:min(530px,96vw);max-height:90vh;overflow:auto;background:#101824;border:1px solid #566981;border-radius:18px;padding:20px}
+.inner h2{margin:0 0 15px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1a2636;border-radius:10px;padding:11px;margin:8px 0;text-align:left}
+.item small{color:#a8b6c9}
+label{display:block;margin:15px 0;color:#cbd7e6;text-align:left}
+select,input{background:#0b111b;color:white;border:1px solid #64758d;padding:8px;border-radius:8px}
+label select,label input{float:right;max-width:55%}
+@media(max-width:500px){
+ .panel{padding:16px}
+ .menuGrid button{font-size:12px;padding:12px 5px}
+ .status{min-width:105px;padding:7px}
+ #joy{width:96px;height:96px}
+ #stick{left:27px;top:27px}
+ #actions{grid-template-columns:repeat(2,58px)}
+ #actions button{height:52px}
 }
 </style>
 </head>
 <body>
 
-<section id="lobby" class="screen active">
-<div class="logo">ELEMENTAL BATTLEGROUNDS</div>
-<div class="subtitle">THE ULTIMATE ELEMENTAL WAR</div>
-
-<div class="panel row">
-<div><b>⭐ LEVEL <span id="profileLevel">1</span></b><div class="muted">ELEMENTAL WARRIOR</div></div>
-<div class="money">🪙 <span id="coins">0</span></div>
+<div id="rotate">
+ <div><div style="font-size:55px">📱 ↻</div><h2>Rotate your phone</h2><p>Play Elemental Battlegrounds in landscape mode.</p></div>
 </div>
 
-<div class="hero-show">
-<div class="glow"></div>
-<div class="hero-person" id="heroPreview">🛡️</div>
+<div id="home">
+ <div class="panel">
+  <div class="sub">THE WORLD OF ELEMENTS</div>
+  <h1>ELEMENTAL<br><span>BATTLEGROUNDS</span></h1>
+  <p style="color:#aab5c7">A 3D elemental adventure</p>
+  <div style="font-size:58px;margin:15px">⚡ 🔥 ❄️</div>
+  <p id="profile">Level 1 · 0 Coins</p>
+  <div class="menuGrid">
+   <button class="primary" onclick="startGame()">▶ PLAY GAME</button>
+   <button onclick="openPanel('heroes')">🧙 HEROES</button>
+   <button onclick="openPanel('elements')">🔥 ELEMENTS</button>
+   <button onclick="openPanel('shop')">🛒 SHOP</button>
+   <button onclick="openPanel('settings')">⚙ SETTINGS</button>
+   <button onclick="openPanel('modes')">🎮 GAME MODES</button>
+  </div>
+  <p style="font-size:11px;color:#78879c;margin-top:20px">SINGLE PLAYER · 3D WORLD · 100 LEVELS</p>
+ </div>
 </div>
 
-<div class="panel">
-<div class="row"><b id="heroName">WARRIOR</b><span id="elementIcon">🔥</span></div>
-<div class="muted" id="elementDescription">Master the power of Fire.</div>
-<div class="stat"><span>POWER</span><b id="powerStat">100</b></div>
-<div class="bar"><div class="fill" id="powerBar"></div></div>
+<div id="world">
+ <div id="hud">
+  <div id="top">
+   <div class="status">
+    <b id="heroName">WARRIOR</b>
+    <div id="levelText">LEVEL 1</div>
+    <div class="bar"><div id="healthbar" class="fill"></div></div>
+    <small id="healthText">100 / 100 HP</small>
+    <div class="bar"><div id="xpbar" class="fill"></div></div>
+    <small id="xpText">0 XP</small>
+   </div>
+   <div class="status" style="text-align:right">
+    <b id="coinsText">🪙 0</b><br>
+    <span id="enemyText">Enemies: 0</span><br>
+    <span id="elementText">🔥 Fire</span>
+   </div>
+  </div>
+  <div id="bossUI"><b id="bossName">BOSS</b><div class="bar"><div id="bossFill" class="fill"></div></div></div>
+  <div id="topBtns">
+   <button onclick="cycleCamera()">📷 VIEW</button>
+   <button onclick="openPanel('settings')">⚙</button>
+   <button onclick="pauseGame()">Ⅱ</button>
+  </div>
+  <div id="toast"></div>
+  <div id="controls">
+   <div id="joy"><div id="stick"></div></div>
+   <div id="actions">
+    <button onclick="attack()">⚔ ATTACK</button>
+    <button onclick="useSkill()">✨ SKILL</button>
+    <button onclick="dash()">💨 DASH</button>
+    <button class="ult" onclick="ultimate()">🌟 ULTIMATE</button>
+   </div>
+  </div>
+ </div>
 </div>
 
-<button class="big primary" onclick="openLevels()">⚔️ PLAY NOW</button>
-
-<div class="tabs">
-<button onclick="openShop()">🛒 SHOP</button>
-<button onclick="openElements()">🔥 ELEMENTS</button>
-<button onclick="openHeroes()">🦸 HEROES</button>
-<button onclick="openUpgrades()">⚡ UPGRADES</button>
-<button onclick="openSettings()">⚙️ SETTINGS</button>
+<div id="overlay">
+ <div class="inner">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <h2 id="panelTitle">SETTINGS</h2>
+   <button onclick="closePanel()">✕</button>
+  </div>
+  <div id="panelContent"></div>
+ </div>
 </div>
 
-<div class="panel row">
-<div><b>🏆 CAMPAIGN</b><div class="muted">100 levels and 20 bosses</div></div>
-<div><b id="progress">1 / 100</b></div>
-</div>
-</section>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<section id="levels" class="screen">
-<div class="logo">CAMPAIGN</div>
-<div class="subtitle">CONQUER ALL 100 LEVELS</div>
-<div class="panel row"><b>YOUR PROGRESS</b><span id="levelProgress">1 / 100</span></div>
-<div id="levelGrid" class="grid"></div>
-<button class="big" onclick="show('lobby')">← BACK TO LOBBY</button>
-</section>
-
-<section id="shop" class="screen">
-<div class="logo">COIN SHOP</div>
-<div class="subtitle">USE YOUR REWARDS TO UNLOCK WARRIORS</div>
-<div class="panel money">🪙 YOUR COINS: <span id="shopCoins">0</span></div>
-<div id="shopGrid" class="grid"></div>
-<button class="big" onclick="show('lobby')">← BACK</button>
-</section>
-
-<section id="elements" class="screen">
-<div class="logo">ELEMENTS</div>
-<div class="subtitle">CHOOSE YOUR MAGIC</div>
-<div id="elementGrid" class="grid"></div>
-<button class="big" onclick="show('lobby')">← BACK</button>
-</section>
-
-<section id="heroes" class="screen">
-<div class="logo">HEROES</div>
-<div class="subtitle">CHOOSE YOUR CHARACTER</div>
-<div id="heroGrid" class="grid"></div>
-<button class="big" onclick="show('lobby')">← BACK</button>
-</section>
-
-<section id="upgrades" class="screen">
-<div class="logo">UPGRADES</div>
-<div class="panel">
-<h3>❤️ HEALTH</h3>
-<p>Level <span id="hl">0</span></p>
-<button onclick="upgrade('health')">UPGRADE • <span id="hc">100</span> 🪙</button>
-</div>
-<div class="panel">
-<h3>⚔️ ATTACK POWER</h3>
-<p>Level <span id="al">0</span></p>
-<button onclick="upgrade('attack')">UPGRADE • <span id="ac">100</span> 🪙</button>
-</div>
-<div class="panel">
-<h3>💨 SPEED</h3>
-<p>Level <span id="sl">0</span></p>
-<button onclick="upgrade('speed')">UPGRADE • <span id="sc">100</span> 🪙</button>
-</div>
-<button class="big" onclick="show('lobby')">← BACK</button>
-</section>
-
-<section id="settings" class="screen">
-<div class="logo">SETTINGS</div>
-<div class="panel">
-<h3>GAME OPTIONS</h3>
-<button onclick="data.sound=!data.sound;save();refresh()" id="soundButton">SOUND ON</button>
-<p>Difficulty</p>
-<div class="grid">
-<button onclick="data.difficulty='Easy';save();refresh()">EASY</button>
-<button onclick="data.difficulty='Normal';save();refresh()">NORMAL</button>
-<button onclick="data.difficulty='Hard';save();refresh()">HARD</button>
-</div>
-</div>
-<button class="big" onclick="show('lobby')">← BACK</button>
-</section>
-
-<div id="game">
-<canvas id="canvas"></canvas>
-<div id="hud">
-<div class="hudrow">
-<div class="hudbox">❤️ HERO<div class="bar"><div class="fill" id="hp"></div></div><span id="hpText">100</span></div>
-<div class="hudbox">👹 ENEMY<div class="bar"><div class="fill red" id="ehp"></div></div><span id="ehpText">100</span></div>
-<div class="hudbox">LEVEL <b id="gameLevel">1</b><br><span id="enemyCount">0</span></div>
-</div>
-<div id="bossHud"><div class="hudbox" style="width:100%">👑 <span id="bossName">BOSS</span><div class="bar"><div class="fill red" id="bossHp"></div></div></div></div>
-</div>
-<button id="pause" onclick="pauseGame()">Ⅱ</button>
-<div id="message"></div>
-<div id="controls">
-<div id="stick"><div id="knob"></div></div>
-<div class="attacks">
-<button onclick="attack(0)">⚔️<br>ATTACK</button>
-<button onclick="attack(1)">💥<br>SKILL</button>
-<button onclick="attack(2)">🛡️<br>SHIELD</button>
-<button onclick="attack(3)">✨<br>ULTIMATE</button>
-</div>
-</div>
-</div>
-
-<div id="portrait">
-<div>
-<div style="font-size:55px">📱 ↻</div>
-<h2>ROTATE YOUR PHONE</h2>
-<p>Elemental Battlegrounds is designed for horizontal gameplay.</p>
-<p class="muted">Turn off Portrait Orientation Lock in Control Centre.</p>
-</div>
-</div>
-
-<script>
 const $=id=>document.getElementById(id);
+const defaults={
+ level:1,xp:0,coins:0,element:'Fire',
+ unlocked:['Fire','Earth'],
+ hero:'Warrior',unlockedHeroes:['Warrior'],
+ camera:'Third Person',quality:'High',zoom:1,
+ hudScale:1,mode:'Story'
+};
+let save={...defaults};
+try{save={...defaults,...JSON.parse(localStorage.getItem('elementalSave')||'{}')}}catch(e){}
+function persist(){localStorage.setItem('elementalSave',JSON.stringify(save));updateProfile()}
+function updateProfile(){$('profile').textContent=`Level ${save.level} · ${save.coins} Coins`}
+updateProfile();
 
-const ELEMENTS=[
-["Fire","🔥",0,"#ff6633","Fire Blast"],
-["Water","💧",300,"#35baff","Water Wave"],
-["Earth","🌍",500,"#b49b6c","Rock Smash"],
-["Wind","🌪️",700,"#b5eaff","Wind Slash"],
-["Lightning","⚡",1200,"#ffe45e","Thunder Strike"],
-["Ice","❄️",1600,"#8beaff","Ice Storm"],
-["Shadow","🌑",2500,"#b77aff","Shadow Burst"],
-["Light","☀️",3500,"#fff1a0","Solar Beam"]
+const elements={
+ Fire:{color:0xff542e,icon:'🔥',skills:['Fireball','Flame Dash','Meteor Strike']},
+ Water:{color:0x32aaff,icon:'🌊',skills:['Water Wave','Ice Prison','Tsunami']},
+ Earth:{color:0xb58b55,icon:'🌍',skills:['Rock Shield','Earthquake','Stone Golem']},
+ Wind:{color:0x9af4d1,icon:'🌪️',skills:['Air Dash','Tornado','Cyclone']},
+ Lightning:{color:0xffe34d,icon:'⚡',skills:['Thunder Strike','Lightning Chain','Storm']},
+ Ice:{color:0x8ceaff,icon:'❄️',skills:['Ice Shard','Frozen Wall','Blizzard']},
+ Shadow:{color:0x9c6bda,icon:'🌑',skills:['Dark Blast','Shadow Clone','Nightfall']},
+ Light:{color:0xfff0a0,icon:'✨',skills:['Light Beam','Holy Shield','Sunburst']}
+};
+const heroes=[
+ {name:'Warrior',price:0},{name:'Knight',price:250},
+ {name:'Mage',price:400},{name:'Guardian',price:600},
+ {name:'Ninja',price:850},{name:'Dragon Warrior',price:1200}
 ];
-const HEROES=[
-["Warrior","🛡️",0],
-["Knight","⚔️",600],
-["Mage","🧙",1000],
-["Guardian","👑",1800],
-["Dragon Warrior","🐉",2500],
-["Ninja","🥷",1800]
-];
-const DEFAULT={
-coins:0,highest:1,xp:0,profileLevel:1,
-element:"Fire",unlocked:["Fire"],
-hero:"Warrior",heroes:["Warrior"],
-health:0,attack:0,speed:0,
-sound:true,difficulty:"Normal"
-};
-let data;
-try{data={...DEFAULT,...JSON.parse(localStorage.getItem("ebsave")||"{}")}}
-catch(e){data={...DEFAULT}}
-data.unlocked=Array.isArray(data.unlocked)?data.unlocked:["Fire"];
-data.heroes=Array.isArray(data.heroes)?data.heroes:["Warrior"];
+const qualityScale={Low:.7,Medium:.85,High:1,Ultra:1.25};
 
-function save(){
-try{localStorage.setItem("ebsave",JSON.stringify(data))}catch(e){}
+let scene,camera,renderer,clock,player;
+let enemies=[],particles=[],projectiles=[];
+let running=false,paused=false,health=100,maxHealth=100;
+let attackPower=20,lastAttack=0,lastSkill=0,lastDash=0,lastUlt=0;
+let move={x:0,z:0},keys={},cameraModes=['Third Person','First Person','Top View','Cinematic'];
+let cameraIndex=Math.max(0,cameraModes.indexOf(save.camera));
+let cameraTarget=new THREE.Vector3(),cameraLook=new THREE.Vector3();
+let cameraReady=false,toastTimer,animationTime=0,shake=0;
+let attackAnim=0,dashAnim=0,jumpAnim=0,skillAnim=0;
+let firstPersonHands,handLeft,handRight,weapon,playerRig;
+let nextWaveTimer=null;
+
+function mat(color,rough=.65,metal=.05){
+ return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 }
-function show(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-$("game").style.display="none";
-$(id).classList.add("active");
+function mesh(geometry,material,parent,x=0,y=0,z=0){
+ const m=new THREE.Mesh(geometry,material);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
+ parent.add(m);return m;
 }
-function el(){return ELEMENTS.find(e=>e[0]===data.element)||ELEMENTS[0]}
-function refresh(){
-$("coins").innerText=data.coins;
-$("shopCoins").innerText=data.coins;
-$("profileLevel").innerText=data.profileLevel;
-$("progress").innerText=data.highest+" / 100";
-$("elementIcon").innerText=el()[1];
-$("heroName").innerText=data.hero.toUpperCase();
-$("heroPreview").innerText=(HEROES.find(h=>h[0]===data.hero)||HEROES[0])[1];
-$("elementDescription").innerText="Master the power of "+data.element+".";
-$("powerStat").innerText=100+data.attack*15;
-$("powerBar").style.width=Math.min(100,50+data.attack*5)+"%";
-$("levelProgress").innerText=data.highest+" / 100";
-$("hl").innerText=data.health;$("al").innerText=data.attack;$("sl").innerText=data.speed;
-$("hc").innerText=100+data.health*100;
-$("ac").innerText=100+data.attack*100;
-$("sc").innerText=100+data.speed*100;
-$("soundButton").innerText="SOUND "+(data.sound?"ON":"OFF");
-}
-function openLevels(){
-show("levels");refresh();
-$("levelGrid").innerHTML="";
-for(let i=1;i<=100;i++){
-let b=document.createElement("button");
-b.disabled=i>data.highest;
-b.innerHTML=(i<=data.highest?"🔓":"🔒")+"<br>"+(i%5===0?"👑 BOSS ":"LEVEL ")+i;
-if(i%5===0)b.style.background="linear-gradient(135deg,#ad3b6e,#54205b)";
-b.onclick=()=>startGame(i);
-$("levelGrid").appendChild(b);
-}
-}
-function openShop(){
-show("shop");refresh();$("shopGrid").innerHTML="";
-HEROES.forEach(h=>{
-let owned=data.heroes.includes(h[0]);
-let c=document.createElement("div");c.className="card";
-c.innerHTML=`<div class="emoji">${h[1]}</div><strong>${h[0]}</strong><p class="money">${owned?"UNLOCKED":h[2]+" 🪙"}</p><button>${owned?"SELECT":"UNLOCK"}</button>`;
-c.querySelector("button").onclick=()=>{
-if(owned){data.hero=h[0]}
-else if(data.coins>=h[2]){data.coins-=h[2];data.heroes.push(h[0]);data.hero=h[0]}
-else{alert("Not enough coins!");return}
-save();openShop();refresh();
-};
-$("shopGrid").appendChild(c);
-});
-}
-function openElements(){
-show("elements");$("elementGrid").innerHTML="";
-ELEMENTS.forEach(e=>{
-let owned=data.unlocked.includes(e[0]);
-let c=document.createElement("div");c.className="card";
-c.innerHTML=`<div class="emoji">${e[1]}</div><strong>${e[0]}</strong><p class="muted">${e[4]}</p><p class="money">${owned?"UNLOCKED":e[2]+" 🪙"}</p><button>${owned?(data.element===e[0]?"SELECTED":"SELECT"):"UNLOCK"}</button>`;
-c.querySelector("button").onclick=()=>{
-if(owned)data.element=e[0];
-else if(data.coins>=e[2]){
-data.coins-=e[2];data.unlocked.push(e[0]);data.element=e[0];
-}else{alert("Not enough coins!");return}
-save();openElements();refresh();
-};
-$("elementGrid").appendChild(c);
-});
-}
-function openHeroes(){
-show("heroes");$("heroGrid").innerHTML="";
-HEROES.forEach(h=>{
-let owned=data.heroes.includes(h[0]);
-let c=document.createElement("div");c.className="card";
-c.innerHTML=`<div class="emoji">${h[1]}</div><strong>${h[0]}</strong><p>${owned?"UNLOCKED":h[2]+" coins"}</p><button>${owned?(data.hero===h[0]?"SELECTED":"SELECT"):"UNLOCK"}</button>`;
-c.querySelector("button").onclick=()=>{
-if(!owned){
-if(data.coins<h[2]){alert("Not enough coins!");return}
-data.coins-=h[2];data.heroes.push(h[0]);
-}
-data.hero=h[0];save();openHeroes();refresh();
-};
-$("heroGrid").appendChild(c);
-});
-}
-function openUpgrades(){show("upgrades");refresh()}
-function openSettings(){show("settings");refresh()}
-function upgrade(type){
-let cost=100+data[type]*100;
-if(data.coins<cost){alert("Not enough coins!");return}
-data.coins-=cost;data[type]++;save();refresh();
+function group(parent,x=0,y=0,z=0){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g;
 }
 
-let canvas=$("canvas"),ctx=canvas.getContext("2d");
-let W=0,H=0,D=1;
-function resize(){
-W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
-canvas.width=W*D;canvas.height=H*D;
-ctx.setTransform(D,0,0,D,0,0);
+function makeLimb(parent,x,y,z,length,radius,color){
+ const pivot=group(parent,x,y,z);
+ const limb=mesh(new THREE.CapsuleGeometry(radius,length,5,10),mat(color),pivot,0,-length*.48,0);
+ return pivot;
 }
-addEventListener("resize",resize);resize();
+function makeHumanoid(color,isBoss=false){
+ const root=new THREE.Group();
+ const rig={root,isBoss};
+ const scale=isBoss?1.55:1;
+ const torso=group(root,0,1.05*scale,0);
+ rig.torso=torso;
+ mesh(new THREE.CapsuleGeometry(.34*scale,.55*scale,6,12),mat(color,.38,.25),torso,0,0,0);
+ const chest=mesh(new THREE.BoxGeometry(.65*scale,.25*scale,.42*scale),mat(0x26374c,.35,.35),torso,0,.12*scale,.02);
+ chest.scale.set(1,1,1);
+ const head=group(torso,0,.62*scale,0);
+ rig.head=head;
+ mesh(new THREE.SphereGeometry(.25*scale,20,16),mat(0xd9b99d),head,0,0,0);
+ mesh(new THREE.BoxGeometry(.36*scale,.09*scale,.3*scale),mat(0x182538,.3,.5),head,0,.05*scale,.19*scale);
+ const leftArm=makeLimb(torso,-.48*scale,.32*scale,0,.48*scale,.115*scale,color);
+ const rightArm=makeLimb(torso,.48*scale,.32*scale,0,.48*scale,.115*scale,color);
+ rig.leftArm=leftArm;rig.rightArm=rightArm;
+ rig.leftHand=mesh(new THREE.SphereGeometry(.13*scale,12,10),mat(0xd9b99d),leftArm,0,-.5*scale,0);
+ rig.rightHand=mesh(new THREE.SphereGeometry(.13*scale,12,10),mat(0xd9b99d),rightArm,0,-.5*scale,0);
+ rig.leftLeg=makeLimb(root,-.19*scale,.72*scale,0,.55*scale,.15*scale,0x273347);
+ rig.rightLeg=makeLimb(root,.19*scale,.72*scale,0,.55*scale,.15*scale,0x273347);
+ rig.aura=mesh(new THREE.TorusGeometry(.7*scale,.035*scale,8,36),
+  new THREE.MeshBasicMaterial({color,transparent:true,opacity:.6}),root,0,.06,0);
+ rig.aura.rotation.x=Math.PI/2;
+ rig.weapon=group(rig.rightArm,0,-.42*scale,.1*scale);
+ mesh(new THREE.BoxGeometry(.09*scale,.65*scale,.08*scale),
+  mat(0xc9d6e8,.25,.8),rig.weapon,0,-.27*scale,0);
+ mesh(new THREE.OctahedronGeometry(.14*scale),
+  new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.5}),rig.weapon,0,-.65*scale,0);
+ root.userData.rig=rig;
+ return root;
+}
 
-let player,enemies=[],particles=[];
-let level=1,active=false,paused=false,raf;
-let joy={x:0,y:0},cooldown=0,shield=0,boss=null,lastTime=0;
+function buildHands(){
+ firstPersonHands=new THREE.Group();
+ camera.add(firstPersonHands);
+ const skin=mat(0xd5ae91,.7);
+ const sleeve=mat(elements[save.element].color,.45,.15);
+ function makeHand(side){
+  const arm=group(firstPersonHands,side*.37,-.36,-.82);
+  arm.rotation.z=side*.12;
+  mesh(new THREE.CapsuleGeometry(.105,.48,5,10),sleeve,arm,0,-.18,0);
+  mesh(new THREE.SphereGeometry(.115,14,12),skin,arm,0,-.46,-.01);
+  for(let i=0;i<4;i++){
+   mesh(new THREE.CapsuleGeometry(.025,.12,3,6),skin,arm,
+    (i-1.5)*.045,-.53,-.045);
+  }
+  return arm;
+ }
+ handLeft=makeHand(-1);
+ handRight=makeHand(1);
+ firstPersonHands.visible=false;
+}
 
-function spawn(i){
-let a=Math.random()*Math.PI*2;
-let distance=Math.max(W,H)*.48;
-let isBoss=level%5===0&&i===0;
-let mult=data.difficulty==="Hard"?1.5:data.difficulty==="Easy"?.75:1;
-let max=(40+level*12)*(isBoss?9:1)*mult;
-enemies.push({
-x:W/2+Math.cos(a)*distance,
-y:H/2+Math.sin(a)*distance,
-r:isBoss?28:15,hp:max,max:max,
-speed:(.8+level*.02)*mult*(isBoss?.7:1),
-damage:isBoss?13:5+level*.15,
-boss:isBoss,
-name:isBoss?["Flame King","Aqua Titan","Earth Destroyer","Storm Dragon","Shadow Lord"][Math.floor(level/5-1)%5]:"Enemy Bot"
-});
+function buildWorld(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x080e1b);
+ scene.fog=new THREE.Fog(0x080e1b,25,75);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);
+ clock=new THREE.Clock();
+
+ scene.add(new THREE.HemisphereLight(0xb9d8ff,0x25202a,1.7));
+ const sun=new THREE.DirectionalLight(0xffffff,2.7);
+ sun.position.set(-8,17,8);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-25;sun.shadow.camera.right=25;
+ sun.shadow.camera.top=25;sun.shadow.camera.bottom=-25;
+ scene.add(sun);
+
+ const floor=mesh(new THREE.PlaneGeometry(90,90),mat(0x202b3b),scene);
+ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;
+ const grid=new THREE.GridHelper(80,80,0x56708c,0x26374b);
+ grid.position.y=.015;scene.add(grid);
+ const platform=mesh(new THREE.CylinderGeometry(14,15,.5,64),mat(0x303b4e),scene,0,-.25,0);
+
+ for(let i=0;i<16;i++){
+  const a=i*Math.PI/8;
+  const p=group(scene,Math.cos(a)*17,0,Math.sin(a)*17);
+  const crystal=mesh(new THREE.OctahedronGeometry(1),new THREE.MeshStandardMaterial({
+   color:0x65aaff,emissive:0x173e83,emissiveIntensity:1.4,metalness:.4,roughness:.2
+  }),p,0,1,0);
+  crystal.scale.set(.7,2.1,.7);
+  const light=new THREE.PointLight(0x448aff,1.5,7);
+  light.position.y=2;p.add(light);
+ }
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4;
+  const p=group(scene,Math.cos(a)*10,0,Math.sin(a)*10);
+  mesh(new THREE.CylinderGeometry(.45,.65,2.6,8),mat(0x34465d),p,0,1,0);
+  const orb=mesh(new THREE.SphereGeometry(.25,16,12),new THREE.MeshBasicMaterial({color:0x9acbff}),p,0,2.45,0);
+  const light=new THREE.PointLight(0x589cff,.8,5);light.position.y=2.5;p.add(light);
+ }
+
+ player=makeHumanoid(elements[save.element].color);
+ scene.add(player);
+ playerRig=player.userData.rig;
+ buildHands();
+ camera.position.set(0,4,8);
+ camera.lookAt(0,1,0);
+ cameraReady=false;
+ enemies=[];particles=[];projectiles=[];
+ spawnWave();
 }
-function startGame(n){
-level=n;active=true;paused=false;
-player={x:W/2,y:H/2,r:16,hp:100+data.health*20,max:100+data.health*20,speed:3+data.speed*.25};
-enemies=[];particles=[];cooldown=0;shield=0;
-for(let i=0;i<Math.min(2+Math.ceil(level/3),15);i++)spawn(i);
-boss=enemies.find(e=>e.boss)||null;
-$("bossHud").style.display=boss?"block":"none";
-if(boss)$("bossName").innerText=boss.name;
-$("gameLevel").innerText=level;
-$("message").innerText=boss?"👑 BOSS BATTLE":"LEVEL "+level;
-$("game").style.display="block";
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-$("pause").innerText="Ⅱ";
-lastTime=performance.now();
-cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-try{if(screen.orientation?.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}
-setTimeout(()=>{if(active)$("message").innerText=""},1300);
+
+function spawnEnemy(isBoss=false){
+ const a=Math.random()*Math.PI*2,r=8+Math.random()*4;
+ const e=makeHumanoid(isBoss?0xb62d55:0x9b536e,isBoss);
+ e.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
+ e.userData={hp:isBoss?450+save.level*35:65+save.level*8,
+ max:isBoss?450+save.level*35:65+save.level*8,
+ boss:isBoss,speed:isBoss?1.15:1.8,attackTime:0,hitFlash:0};
+ scene.add(e);enemies.push(e);
+ if(isBoss){$('bossUI').style.display='block';$('bossName').textContent='LEVEL '+save.level+' BOSS'}
 }
-function circle(x,y,r,c){
-ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+function spawnWave(){
+ const count=Math.min(3+Math.floor(save.level/3),9);
+ for(let i=0;i<count;i++)spawnEnemy(false);
+ if(save.level%5===0)spawnEnemy(true);
+ updateHUD();
 }
-function burst(x,y,c){
-for(let i=0;i<9;i++)particles.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,life:25,color:c});
+
+function particle(position,color,size=.13,velocity){
+ const p=mesh(new THREE.IcosahedronGeometry(size,1),
+ new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}),scene,
+ position.x,position.y,position.z);
+ particles.push({mesh:p,life:1,velocity:velocity||new THREE.Vector3(
+ (Math.random()-.5)*3,Math.random()*3,(Math.random()-.5)*3)});
 }
-function attack(type){
-if(!active||paused||cooldown>0)return;
-if(type===2){shield=130;cooldown=45;burst(player.x,player.y,"#8beaff");return}
-let target=null,dist=Infinity;
-enemies.forEach(e=>{let d=Math.hypot(e.x-player.x,e.y-player.y);if(d<dist){dist=d;target=e}});
-if(!target)return;
-let range=[95,165,0,250][type];
-let damage=[22,40,0,85][type]+data.attack*12;
-let list=enemies.filter(e=>Math.hypot(e.x-player.x,e.y-player.y)<range);
-if(!list.length)list=[target];
-list.forEach(e=>{e.hp-=damage;burst(e.x,e.y,el()[3])});
-cooldown=[14,38,0,85][type];
+function burst(position,color,count=18){
+ for(let i=0;i<count;i++)particle(position,color,.08+Math.random()*.13);
 }
-function drawBackground(){
-ctx.fillStyle="#111b32";ctx.fillRect(0,0,W,H);
-ctx.strokeStyle="#ffffff10";ctx.lineWidth=1;
-for(let x=0;x<W;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
-for(let y=0;y<H;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+function toast(text){
+ $('toast').textContent=text;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').textContent='',1400);
 }
-function loop(now){
-if(!active)return;
-raf=requestAnimationFrame(loop);
-if(paused)return;
-let dt=Math.min((now-lastTime)/16.67,2);lastTime=now;
-drawBackground();
-player.x=Math.max(20,Math.min(W-20,player.x+joy.x*player.speed*dt));
-player.y=Math.max(35,Math.min(H-20,player.y+joy.y*player.speed*dt));
-if(cooldown>0)cooldown-=dt;
-if(shield>0)shield-=dt;
-let color=el()[3];
-circle(player.x,player.y,28,color+"30");
-circle(player.x,player.y,player.r,color);
-circle(player.x,player.y,7,"white");
-ctx.textAlign="center";ctx.fillStyle="white";ctx.font="bold 11px Arial";
-ctx.fillText(data.hero,player.x,player.y-27);
-if(shield>0){ctx.strokeStyle="#8beaff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(player.x,player.y,32,0,7);ctx.stroke()}
-enemies.forEach(e=>{
-let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
-if(d>player.r+e.r)e.x+=dx/d*e.speed*dt,e.y+=dy/d*e.speed*dt;
-else player.hp-=e.damage*(shield>0?.002:.009)*dt;
-circle(e.x,e.y,e.r+7,e.boss?"#ff286a55":"#ff3e5144");
-circle(e.x,e.y,e.r,e.boss?"#a82e63":"#e64a69");
-circle(e.x,e.y,e.r*.45,"#ffd6df");
-ctx.fillStyle="#222";ctx.fillRect(e.x-e.r,e.y-e.r-13,e.r*2,5);
-ctx.fillStyle="#ff4969";ctx.fillRect(e.x-e.r,e.y-e.r-13,e.r*2*Math.max(0,e.hp/e.max),5);
-if(e.boss){ctx.fillStyle="white";ctx.font="bold 12px Arial";ctx.fillText("BOSS",e.x,e.y-e.r-19)}
-});
-enemies=enemies.filter(e=>e.hp>0);
-boss=enemies.find(e=>e.boss)||null;
-particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;circle(p.x,p.y,3,p.color)});
-particles=particles.filter(p=>p.life>0);
-$("hp").style.width=Math.max(0,player.hp/player.max*100)+"%";
-$("hpText").innerText=Math.max(0,Math.ceil(player.hp))+" / "+player.max;
-let target=enemies[0];
-$("ehp").style.width=target?Math.max(0,target.hp/target.max*100)+"%":"0%";
-$("ehpText").innerText=target?Math.ceil(target.hp)+" HP":"DEFEATED";
-$("enemyCount").innerText=enemies.length+" enemies";
-$("bossHud").style.display=boss?"block":"none";
-if(boss)$("bossHp").style.width=Math.max(0,boss.hp/boss.max*100)+"%";
-if(enemies.length===0){win();return}
-if(player.hp<=0){lose();return}
+function gainXP(amount){
+ save.xp+=amount;
+ while(save.xp>=100){
+  save.xp-=100;save.level=Math.min(100,save.level+1);
+  save.coins+=100;toast('LEVEL UP! LEVEL '+save.level);
+ }
+ persist();
 }
-function win(){
-active=false;cancelAnimationFrame(raf);
-let reward=level*25+(level%5===0?500:0);
-data.coins+=reward;data.xp+=level*15+(level%5===0?100:0);
-while(data.xp>=data.profileLevel*100){data.xp-=data.profileLevel*100;data.profileLevel++}
-data.highest=Math.max(data.highest,Math.min(100,level+1));
-save();refresh();$("game").style.display="none";openLevels();
-alert("🏆 VICTORY!\nLevel "+level+" completed!\n"+(level%5===0?"BOSS DEFEATED!\n":"")+"Reward: "+reward+" coins!");
+function updateHUD(){
+ $('heroName').textContent=save.hero.toUpperCase();
+ $('levelText').textContent='LEVEL '+save.level;
+ $('healthbar').style.width=Math.max(0,health/maxHealth*100)+'%';
+ $('healthText').textContent=Math.ceil(health)+' / '+maxHealth+' HP';
+ $('xpbar').style.width=save.xp+'%';
+ $('xpText').textContent=save.xp+' XP';
+ $('coinsText').textContent='🪙 '+save.coins;
+ $('elementText').textContent=elements[save.element].icon+' '+save.element;
+ $('enemyText').textContent='Enemies: '+enemies.length;
+ const boss=enemies.find(e=>e.userData.boss);
+ $('bossUI').style.display=boss?'block':'none';
+ if(boss)$('bossFill').style.width=Math.max(0,boss.userData.hp/boss.userData.max*100)+'%';
 }
-function lose(){
-active=false;cancelAnimationFrame(raf);
-$("game").style.display="none";openLevels();
-alert("GAME OVER! Try again!");
+
+function hurtEnemy(e,amount){
+ if(!e?.parent)return;
+ e.userData.hp-=amount;e.userData.hitFlash=.2;
+ burst(e.position.clone().add(new THREE.Vector3(0,1,0)),elements[save.element].color,6);
+ if(e.userData.hp<=0){
+  const isBoss=e.userData.boss;
+  scene.remove(e);enemies=enemies.filter(x=>x!==e);
+  save.coins+=isBoss?300:20;
+  gainXP(isBoss?100:15);
+  if(isBoss)toast('BOSS DEFEATED! +300 COINS');
+  persist();
+  if(enemies.length===0){
+   save.coins+=100;gainXP(30);persist();
+   toast('ARENA CLEARED! +100 COINS');
+   if(nextWaveTimer)clearTimeout(nextWaveTimer);
+   nextWaveTimer=setTimeout(()=>{if(running&&!paused){spawnWave()}},1800);
+  }
+ }
+ updateHUD();
+}
+function nearestEnemies(range){
+ return enemies.filter(e=>e.position.distanceTo(player.position)<range);
+}
+
+function attack(){
+ if(!running||paused||Date.now()-lastAttack<450)return;
+ lastAttack=Date.now();attackAnim=1;shake=.12;
+ const nearby=nearestEnemies(4);
+ nearby.forEach(e=>hurtEnemy(e,attackPower));
+ if(nearby.length===0)burst(player.position.clone().add(new THREE.Vector3(0,1,0)),elements[save.element].color,5);
+}
+function fireProjectile(power,damage){
+ const dir=new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y));
+ const start=player.position.clone().add(new THREE.Vector3(0,1.25,0)).addScaledVector(dir,.8);
+ const color=elements[save.element].color;
+ const orb=mesh(new THREE.IcosahedronGeometry(.25,1),
+ new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:2}),scene,
+ start.x,start.y,start.z);
+ const light=new THREE.PointLight(color,2,5);orb.add(light);
+ projectiles.push({mesh:orb,dir,life:2.5,damage,speed:power});
+}
+function useSkill(){
+ if(!running||paused||Date.now()-lastSkill<3500)return toast('SKILL RECHARGING');
+ lastSkill=Date.now();skillAnim=1;
+ fireProjectile(15,55+save.level*2);
+ toast(elements[save.element].skills[0]+'!');
+}
+function ultimate(){
+ if(!running||paused||Date.now()-lastUlt<11000)return toast('ULTIMATE RECHARGING');
+ lastUlt=Date.now();skillAnim=1;shake=.35;
+ const color=elements[save.element].color;
+ burst(player.position.clone().add(new THREE.Vector3(0,1,0)),color,55);
+ nearestEnemies(12).forEach(e=>hurtEnemy(e,120+save.level*4));
+ toast(elements[save.element].skills[2]+'!');
+}
+function dash(){
+ if(!running||paused||Date.now()-lastDash<1100)return;
+ lastDash=Date.now();dashAnim=.35;
+ let dir=new THREE.Vector3(move.x,0,move.z);
+ if(dir.length()<.1)dir.set(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y));
+ dir.normalize();player.position.addScaledVector(dir,3);
+ burst(player.position.clone().add(new THREE.Vector3(0,.7,0)),elements[save.element].color,14);
+}
+function jump(){
+ if(!running||paused||jumpAnim>0)return;
+ jumpAnim=1;
+}
+
+function animateRig(rig,time,moving,attacking,dashing,enemy=false){
+ const speed=moving?Math.min(1,moving):0;
+ const phase=time*(enemy?7:9);
+ rig.leftLeg.rotation.x=Math.sin(phase)*.65*speed;
+ rig.rightLeg.rotation.x=-Math.sin(phase)*.65*speed;
+ rig.leftArm.rotation.x=-Math.sin(phase)*.5*speed;
+ rig.rightArm.rotation.x=Math.sin(phase)*.5*speed;
+ rig.torso.rotation.z=Math.sin(time*2)*.025;
+ rig.torso.position.y=(rig.isBoss?1.05*1.55:1.05)+Math.sin(time*2.5)*.025;
+ rig.head.rotation.y=Math.sin(time*1.2)*.08;
+ rig.aura.rotation.z=time*.45;
+ rig.aura.material.opacity=.4+Math.sin(time*2)*.18;
+ if(attacking>0){
+  rig.rightArm.rotation.x=-1.9*attacking;
+  rig.rightArm.rotation.z=-.45*attacking;
+  rig.torso.rotation.y=.3*attacking;
+ }else{
+  rig.rightArm.rotation.z=0;
+ }
+ if(dashing>0){
+  rig.torso.rotation.x=-.25*dashing;
+ }
+}
+
+function updateCamera(dt){
+ const mode=save.camera;
+ const yaw=player.rotation.y;
+ let desiredPos,desiredLook;
+ if(mode==='First Person'){
+  desiredPos=player.position.clone().add(new THREE.Vector3(0,1.53,0));
+  desiredLook=desiredPos.clone().add(new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)).multiplyScalar(8));
+  firstPersonHands.visible=true;
+ }else{
+  firstPersonHands.visible=false;
+  if(mode==='Top View'){
+   desiredPos=player.position.clone().add(new THREE.Vector3(0,18,0.01));
+   desiredLook=player.position.clone();
+  }else{
+   const distance=(mode==='Cinematic'?10:8)*save.zoom;
+   const height=(mode==='Cinematic'?6:4.5)*save.zoom;
+   const offset=new THREE.Vector3(-Math.sin(yaw)*distance,height,-Math.cos(yaw)*distance);
+   desiredPos=player.position.clone().add(offset);
+   desiredLook=player.position.clone().add(new THREE.Vector3(0,1.1,0));
+  }
+ }
+ if(!cameraReady){
+  camera.position.copy(desiredPos);cameraLook.copy(desiredLook);cameraReady=true;
+ }else{
+  const smooth=1-Math.exp(-dt*7);
+  camera.position.lerp(desiredPos,smooth);
+  cameraLook.lerp(desiredLook,smooth);
+ }
+ if(shake>0){
+  camera.position.x+=(Math.random()-.5)*shake;
+  camera.position.y+=(Math.random()-.5)*shake;
+  shake=Math.max(0,shake-dt*.7);
+ }
+ camera.lookAt(cameraLook);
+}
+
+function animate(){
+ if(!running)return;
+ requestAnimationFrame(animate);
+ if(paused)return;
+ const dt=Math.min(clock.getDelta(),.04);
+ animationTime+=dt;
+
+ let mx=move.x,mz=move.z;
+ if(keys.KeyW||keys.ArrowUp)mz-=1;
+ if(keys.KeyS||keys.ArrowDown)mz+=1;
+ if(keys.KeyA||keys.ArrowLeft)mx-=1;
+ if(keys.KeyD||keys.ArrowRight)mx+=1;
+ const dir=new THREE.Vector3(mx,0,mz);
+ if(dir.length()>1)dir.normalize();
+
+ const moving=dir.length();
+ if(moving>.05){
+  player.position.addScaledVector(dir,7*dt);
+  player.rotation.y=Math.atan2(dir.x,dir.z);
+ }
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-12,12);
+ player.position.z=THREE.MathUtils.clamp(player.position.z,-12,12);
+
+ if(jumpAnim>0){
+  player.position.y=Math.sin((1-jumpAnim)*Math.PI)*1.15;
+  jumpAnim=Math.max(0,jumpAnim-dt*1.6);
+ }else player.position.y=0;
+ if(dashAnim>0)dashAnim=Math.max(0,dashAnim-dt*3);
+ if(attackAnim>0)attackAnim=Math.max(0,attackAnim-dt*4);
+ if(skillAnim>0)skillAnim=Math.max(0,skillAnim-dt*2);
+
+ animateRig(playerRig,animationTime,moving,attackAnim,dashAnim);
+ handLeft.rotation.x=Math.sin(animationTime*2)*.035+attackAnim*.35;
+ handRight.rotation.x=Math.sin(animationTime*2+.5)*.035-attackAnim*1.2;
+ handLeft.rotation.z=-.12+Math.sin(animationTime*1.7)*.025;
+ handRight.rotation.z=.12+Math.sin(animationTime*1.7+.5)*.025;
+
+ for(const e of [...enemies]){
+  const diff=new THREE.Vector3().subVectors(player.position,e.position);
+  const distance=diff.length();
+  if(distance>1.65){
+   diff.normalize();e.position.addScaledVector(diff,e.userData.speed*dt);
+   e.rotation.y=Math.atan2(diff.x,diff.z);
+  }else if(Date.now()-e.userData.attackTime>1350){
+   e.userData.attackTime=Date.now();
+   health=Math.max(0,health-(e.userData.boss?10:5));
+   shake=.09;
+   if(health<=0){
+    running=false;toast('YOU WERE DEFEATED');
+    setTimeout(()=>{$('world').style.display='none';$('home').style.display='flex'},1200);
+   }
+  }
+  const rig=e.userData.rig;
+  animateRig(rig,animationTime,distance>1.7?1:0,0,0,true);
+  if(e.userData.hitFlash>0)e.userData.hitFlash-=dt;
+ }
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];p.life-=dt*1.4;
+  p.mesh.position.addScaledVector(p.velocity,dt);
+  p.velocity.y-=3*dt;
+  p.mesh.material.opacity=Math.max(0,p.life);
+  if(p.life<=0){
+   scene.remove(p.mesh);p.mesh.geometry.dispose();particles.splice(i,1);
+  }
+ }
+ for(let i=projectiles.length-1;i>=0;i--){
+  const p=projectiles[i];
+  p.mesh.position.addScaledVector(p.dir,p.speed*dt);
+  p.life-=dt;
+  const target=enemies.find(e=>e.position.distanceTo(p.mesh.position)<1.2);
+  if(target){hurtEnemy(target,p.damage);p.life=0}
+  if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();projectiles.splice(i,1)}
+ }
+ updateCamera(dt);
+ for(const obj of scene.children){
+  if(obj.userData?.animatedCrystal)obj.rotation.y+=dt;
+ }
+ renderer.render(scene,camera);
+ updateHUD();
+}
+
+function startGame(){
+ $('home').style.display='none';$('world').style.display='block';
+ if(!renderer){
+  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,qualityScale[save.quality]||1));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.shadowMap.enabled=save.quality==='High'||save.quality==='Ultra';
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  $('world').prepend(renderer.domElement);
+ }
+ if(!scene)buildWorld();
+ running=true;paused=false;health=maxHealth;
+ clock.start();updateHUD();animate();
+}
+function cycleCamera(){
+ cameraIndex=(cameraIndex+1)%cameraModes.length;
+ save.camera=cameraModes[cameraIndex];cameraReady=false;
+ persist();toast(save.camera);
 }
 function pauseGame(){
-if(!active)return;
-paused=!paused;
-$("pause").innerText=paused?"▶":"Ⅱ";
-$("message").innerText=paused?"PAUSED":"";
-if(!paused)lastTime=performance.now();
+ paused=!paused;toast(paused?'PAUSED':'RESUMED');
 }
-let stick=$("stick"),knob=$("knob");
-function moveStick(e){
-let r=stick.getBoundingClientRect(),t=e.touches?e.touches[0]:e;
-let dx=t.clientX-r.left-r.width/2,dy=t.clientY-r.top-r.height/2;
-let d=Math.hypot(dx,dy),m=35;
-if(d>m)dx=dx/d*m,dy=dy/d*m;
-knob.style.left=(29+dx)+"px";knob.style.top=(29+dy)+"px";
-joy.x=dx/m;joy.y=dy/m;
+function openPanel(type){
+ paused=running;
+ $('overlay').style.display='flex';
+ const content=$('panelContent');content.innerHTML='';
+ const titles={settings:'GAME SETTINGS',heroes:'HERO COLLECTION',elements:'ELEMENTS',shop:'UPGRADES SHOP',modes:'GAME MODES'};
+ $('panelTitle').textContent=titles[type];
+ const add=html=>content.insertAdjacentHTML('beforeend',html);
+ const btn=(label,action,disabled=false)=>`<button ${disabled?'disabled':''} onclick="${action}">${label}</button>`;
+
+ if(type==='settings'){
+  add(`<label>Graphics quality <select id="quality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select></label>
+  <label>Camera perspective <select id="camera"><option>Third Person</option><option>First Person</option><option>Top View</option><option>Cinematic</option></select></label>
+  <label>Camera zoom <input id="zoom" type="range" min=".65" max="1.6" step=".05" value="${save.zoom}"></label>
+  <label>HUD size <input id="hudsize" type="range" min=".75" max="1.4" step=".05" value="${save.hudScale}"></label>
+  ${btn('APPLY SETTINGS','applySettings()')}`);
+  $('quality').value=save.quality;$('camera').value=save.camera;
+ }else if(type==='heroes'){
+  heroes.forEach(h=>{
+   const unlocked=save.unlockedHeroes.includes(h.name);
+   add(`<div class="item"><div><b>${h.name}</b><br><small>${unlocked?'Unlocked':'Price: '+h.price+' coins'}</small></div>${btn(unlocked?(save.hero===h.name?'SELECTED':'SELECT'):'UNLOCK',`chooseHero('${h.name}',${h.price})`,!unlocked&&save.coins<h.price)}</div>`);
+  });
+ }else if(type==='elements'){
+  Object.entries(elements).forEach(([name,e])=>{
+   const prices={Fire:0,Earth:0,Water:200,Wind:300,Lightning:500,Ice:600,Shadow:900,Light:1200};
+   const unlocked=save.unlocked.includes(name),price=prices[name];
+   add(`<div class="item"><div><b>${e.icon} ${name}</b><br><small>${e.skills.join(' · ')}</small></div>${btn(unlocked?(save.element===name?'EQUIPPED':'EQUIP'):'UNLOCK '+price,`chooseElement('${name}',${price})`,!unlocked&&save.coins<price)}</div>`);
+  });
+ }else if(type==='shop'){
+  add(`<p>Use coins to upgrade your character.</p>
+  <div class="item"><div><b>Attack upgrade</b><br><small>+5 attack damage</small></div>${btn('100 COINS','buyUpgrade()')}</div>
+  <div class="item"><div><b>Health upgrade</b><br><small>+20 maximum health</small></div>${btn('150 COINS','buyHealth()')}</div>`);
+ }else if(type==='modes'){
+  ['Story','Practice','Boss Challenge','Survival'].forEach(mode=>{
+   add(`<div class="item"><b>${mode}</b>${btn(save.mode===mode?'SELECTED':'SELECT',`selectMode('${mode}')`)}</div>`);
+  });
+ }
 }
-function stopStick(){
-joy.x=0;joy.y=0;knob.style.left="29px";knob.style.top="29px";
+function closePanel(){
+ $('overlay').style.display='none';
+ if(running)paused=false;
 }
-stick.addEventListener("touchstart",e=>{e.preventDefault();moveStick(e)},{passive:false});
-stick.addEventListener("touchmove",e=>{e.preventDefault();moveStick(e)},{passive:false});
-stick.addEventListener("touchend",stopStick);
-stick.addEventListener("touchcancel",stopStick);
-stick.addEventListener("mousedown",moveStick);
-addEventListener("mousemove",e=>{if(e.buttons)moveStick(e)});
-addEventListener("mouseup",stopStick);
-refresh();
+window.applySettings=()=>{
+ save.quality=$('quality').value;
+ save.camera=$('camera').value;
+ save.zoom=+$('zoom').value;
+ save.hudScale=+$('hudsize').value;
+ cameraIndex=cameraModes.indexOf(save.camera);
+ cameraReady=false;
+ $('controls').style.transform=`scale(${save.hudScale})`;
+ if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,qualityScale[save.quality]));
+  renderer.shadowMap.enabled=save.quality==='High'||save.quality==='Ultra';
+ }
+ persist();closePanel();toast('SETTINGS SAVED');
+};
+window.chooseHero=(name,price)=>{
+ if(!save.unlockedHeroes.includes(name)){
+  if(save.coins<price)return toast('NOT ENOUGH COINS');
+  save.coins-=price;save.unlockedHeroes.push(name);
+ }
+ save.hero=name;persist();openPanel('heroes');
+};
+window.chooseElement=(name,price)=>{
+ if(!save.unlocked.includes(name)){
+  if(save.coins<price)return toast('NOT ENOUGH COINS');
+  save.coins-=price;save.unlocked.push(name);
+ }
+ save.element=name;
+ if(player){
+  const color=elements[name].color;
+  player.traverse(o=>{if(o.material?.color)o.material.color.setHex(color)});
+  const sleeve=firstPersonHands?.children;
+  if(sleeve)sleeve.forEach(arm=>arm.children[0].material.color.setHex(color));
+ }
+ persist();updateHUD();openPanel('elements');
+};
+window.buyUpgrade=()=>{
+ if(save.coins<100)return toast('NOT ENOUGH COINS');
+ save.coins-=100;attackPower+=5;persist();openPanel('shop');toast('ATTACK UPGRADED');
+};
+window.buyHealth=()=>{
+ if(save.coins<150)return toast('NOT ENOUGH COINS');
+ save.coins-=150;maxHealth+=20;health=maxHealth;persist();openPanel('shop');toast('HEALTH UPGRADED');
+};
+window.selectMode=mode=>{
+ save.mode=mode;persist();closePanel();
+ if(running){
+  enemies.forEach(e=>scene.remove(e));enemies=[];
+  if(mode==='Practice'){spawnEnemy();spawnEnemy()}
+  else if(mode==='Boss Challenge')spawnEnemy(true);
+  else spawnWave();
+  toast(mode.toUpperCase());
+ }
+};
+window.startGame=startGame;
+window.openPanel=openPanel;
+window.closePanel=closePanel;
+window.cycleCamera=cycleCamera;
+window.pauseGame=pauseGame;
+window.attack=attack;
+window.useSkill=useSkill;
+window.dash=dash;
+window.ultimate=ultimate;
+window.jump=jump;
+
+const joy=$('joy'),stick=$('stick');
+let joyActive=false,joyId=null;
+function moveJoy(e){
+ const r=joy.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ const max=34,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ stick.style.left=(r.width/2-21+dx)+'px';
+ stick.style.top=(r.height/2-21+dy)+'px';
+ move.x=dx/max;move.z=dy/max;
+}
+function endJoy(){
+ joyActive=false;move.x=0;move.z=0;
+ stick.style.left='27px';stick.style.top='27px';
+}
+joy.addEventListener('pointerdown',e=>{
+ joyActive=true;joyId=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e);
+});
+joy.addEventListener('pointermove',e=>{if(joyActive&&e.pointerId===joyId)moveJoy(e)});
+joy.addEventListener('pointerup',endJoy);
+joy.addEventListener('pointercancel',endJoy);
+
+addEventListener('keydown',e=>{
+ keys[e.code]=true;
+ if(e.code==='Space')attack();
+ if(e.code==='KeyQ')useSkill();
+ if(e.code==='ShiftLeft')dash();
+ if(e.code==='KeyR')ultimate();
+ if(e.code==='KeyC')cycleCamera();
+ if(e.code==='Space'&&e.repeat===false)jump();
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('resize',()=>{
+ if(camera){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+ }
+ if(renderer)renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
